@@ -1,0 +1,5 @@
+# One URL per line; blank lines and lines starting with '#' are ignored
+https://raw.githubusercontent.com/break-through-cancer/btc-wget/main/README.md
+https://raw.githubusercontent.com/nextflow-io/nextflow/master/COPYING
+
+https://raw.githubusercontent.com/nextflow-io/nextflow/master/README.md

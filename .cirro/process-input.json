@@ -1,0 +1,6 @@
+{
+    "urls": "$.dataset.params.urls",
+    "pattern": "$.dataset.params.pattern",
+    "keep_dirs": "$.dataset.params.keep_dirs",
+    "outdir": "$.dataset.dataPath"
+}
