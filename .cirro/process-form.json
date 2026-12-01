@@ -1,0 +1,28 @@
+{
+    "ui": {},
+    "form": {
+        "title": "Download files from a list of URLs (wget)",
+        "type": "object",
+        "properties": {
+            "urls": {
+                "type": "string",
+                "title": "URL list",
+                "description": "Location of a text file with one URL per line (http(s):// or s3:// link), e.g. https://data.ida-salisbury.workers.dev/urls.txt",
+                "default": "https://data.ida-salisbury.workers.dev/urls.txt"
+            },
+            "pattern": {
+                "type": "string",
+                "title": "Filter expression",
+                "description": "Regular expression (like grep) - only URLs matching it are downloaded. Leave empty to download all.",
+                "default": ""
+            },
+            "keep_dirs": {
+                "type": "boolean",
+                "title": "Keep remote directory structure",
+                "description": "Save files under their URL path (without host) to avoid overwriting files with the same name.",
+                "default": false
+            }
+        },
+        "required": ["urls"]
+    }
+}
