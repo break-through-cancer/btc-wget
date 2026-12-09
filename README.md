@@ -1,4 +1,7 @@
 # btc-wget
+
+[![Nextflow tests](https://github.com/break-through-cancer/btc-wget/actions/workflows/test.yml/badge.svg)](https://github.com/break-through-cancer/btc-wget/actions/workflows/test.yml)
+
 Get files from a single URL or a list of URLs with wget.
 
 A minimal [Nextflow](https://www.nextflow.io) pipeline that accepts a single URL or
