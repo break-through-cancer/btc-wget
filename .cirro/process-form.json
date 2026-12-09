@@ -1,14 +1,18 @@
 {
     "ui": {},
     "form": {
-        "title": "Download files from a list of URLs (wget)",
+        "title": "Download files from URLs (wget)",
         "type": "object",
         "properties": {
+            "url": {
+                "type": "string",
+                "title": "Single URL",
+                "description": "URL of a single file to download. Provide either this or a URL list, not both."
+            },
             "urls": {
                 "type": "string",
                 "title": "URL list",
-                "description": "Location of a text file with one URL per line (http(s):// or s3:// link), e.g. https://data.ida-salisbury.workers.dev/urls.txt",
-                "default": "https://data.ida-salisbury.workers.dev/urls.txt"
+                "description": "Location of a text file with one URL per line (http(s):// or s3:// link), e.g. https://data.ida-salisbury.workers.dev/urls.txt. Provide either this or a single URL, not both."
             },
             "pattern": {
                 "type": "string",
@@ -22,7 +26,6 @@
                 "description": "Save files under their URL path (without host) to avoid overwriting files with the same name.",
                 "default": false
             }
-        },
-        "required": ["urls"]
+        }
     }
 }
