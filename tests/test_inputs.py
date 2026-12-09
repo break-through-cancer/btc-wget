@@ -9,14 +9,18 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 BINARY = b"\xff\x00binary content\n"
+OTHER = b"another tiny file\n"
 
 
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path == "/data.bin":
             content = BINARY
+        elif self.path == "/other.txt":
+            content = OTHER
         elif self.path == "/urls.txt":
-            content = f"http://127.0.0.1:{self.server.server_port}/data.bin\n".encode()
+            base_url = f"http://127.0.0.1:{self.server.server_port}"
+            content = f"{base_url}/data.bin\n{base_url}/other.txt\n".encode()
         else:
             self.send_error(404)
             return
@@ -82,11 +86,16 @@ class InputTests(unittest.TestCase):
 
     def test_local_list_still_downloads(self):
         url_list = self.directory / "urls.txt"
-        url_list.write_text(f"# comment\n\n{self.base_url}/data.bin\n{self.base_url}/data.bin\n")
+        url_list.write_text(
+            f"# comment\n\n{self.base_url}/data.bin\n"
+            f"{self.base_url}/other.txt\n{self.base_url}/data.bin\n"
+        )
         self.assert_download(self.run_pipeline("--urls", str(url_list)))
+        self.assertEqual((self.outdir / "other.txt").read_bytes(), OTHER)
 
     def test_remote_list_still_downloads(self):
         self.assert_download(self.run_pipeline("--urls", f"{self.base_url}/urls.txt"))
+        self.assertEqual((self.outdir / "other.txt").read_bytes(), OTHER)
 
     def test_exactly_one_input_is_required(self):
         for args in ((), ("--url", f"{self.base_url}/data.bin", "--urls", "urls.txt")):

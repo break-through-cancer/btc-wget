@@ -1,0 +1,26 @@
+name: Nextflow tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install Nextflow
+        run: |
+          curl -fsSL --retry 3 https://github.com/nextflow-io/nextflow/releases/download/v26.10.7/nextflow-26.10.7-dist -o "$RUNNER_TEMP/nextflow"
+          chmod +x "$RUNNER_TEMP/nextflow"
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - name: Run integration tests
+        run: python3 -m unittest discover -s tests -v

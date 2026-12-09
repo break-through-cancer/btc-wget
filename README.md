@@ -48,3 +48,13 @@ The Cirro configuration is in [`.cirro/`](.cirro):
 
 To add it to Cirro, create a custom Nextflow pipeline pointing to this repository
 (entrypoint `main.nf`) with the `.cirro` folder as the configuration location.
+
+## Tests
+
+With Nextflow, Java, Python 3 and `wget` installed, run:
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+The tests use a local HTTP server and run automatically in GitHub Actions.
