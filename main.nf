@@ -20,8 +20,10 @@ process WGET {
 }
 
 workflow {
-    if (!params.urls) {
-        error "Please provide a list of URLs with --urls (local path or remote URL, e.g. https://example.com/urls.txt)"
+    def singleUrl = params.url?.toString()?.trim()
+    def urlList = params.urls?.toString()?.trim()
+    if ((!singleUrl && !urlList) || (singleUrl && urlList)) {
+        error "Please provide exactly one of --url (a single URL) or --urls (a URL list file)"
     }
 
     def regex
@@ -32,9 +34,11 @@ workflow {
     }
 
     // Nextflow transparently stages remote (http/https/s3/...) URL lists
-    urls = Channel
-        .fromPath(params.urls, checkIfExists: true)
-        .splitText()
+    def inputs = singleUrl
+        ? Channel.of(singleUrl)
+        : Channel.fromPath(urlList, checkIfExists: true).splitText()
+
+    urls = inputs
         .map { it.trim() }
         .filter { it && !it.startsWith('#') }
         .filter { regex.matcher(it).find() }
